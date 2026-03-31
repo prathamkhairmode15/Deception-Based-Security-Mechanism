@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Dashboard | SecureShield</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">SecureShield</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('dashboard') }}">Vulnerability Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert">
+            <p style="margin-bottom: 0;">{{ message }}</p>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <div class="card animate-fade-in">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
+                <div>
+                    <h1>SECURITY LOGS</h1>
+                    <p class="text-muted">Real-time monitoring of suspicious interactions and deception triggers.</p>
+                </div>
+                <div style="text-align: right;">
+                    <span class="status-badge" style="background: #000; color: #fff;">DEFENSE ACTIVE</span>
+                </div>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Source IP</th>
+                            <th>Action / Activity</th>
+                            <th>Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if logs %}
+                            {% for log in logs %}
+                                {% set parts = log.split('|') %}
+                                {% if parts|length >= 2 %}
+                                    {% set first_part = parts[0].strip() %}
+                                    {% set timestamp = first_part.split(']')[0].replace('[', '').strip() %}
+                                    {% set ip = first_part.split('IP:')[1].strip() if 'IP:' in first_part else 'Unknown' %}
+                                    {% set activity = parts[1].replace('Activity:', '').strip() %}
+                                {% else %}
+                                    {# Fallback for malformed lines #}
+                                    {% set timestamp = "Unknown" %}
+                                    {% set ip = "Unknown" %}
+                                    {% set activity = log %}
+                                {% endif %}
+                                
+                                <tr>
+                                    <td class="text-muted">{{ timestamp }}</td>
+                                    <td style="font-family: monospace; font-weight: 800;">{{ ip }}</td>
+                                    <td>{{ activity }}</td>
+                                    <td>
+                                        {% if 'ALERT' in activity %}
+                                            <span class="status-badge status-suspicious">HIGH</span>
+                                        {% elif 'Failed login' in activity %}
+                                            <span class="status-badge">MED</span>
+                                        {% else %}
+                                            <span class="status-badge">LOW</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 3rem;">
+                                    No suspicious activity detected yet.
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-muted">
+        &copy; 2024 SecureShield Deception Systems. For Authorized Personnel Only.
+    </footer>
+</body>
+
+</html>

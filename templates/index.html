@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureShield | Deception System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">SecureShield</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('dashboard') }}">Vulnerability Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert">
+            <p style="margin-bottom: 0;">{{ message }}</p>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <div class="card animate-fade-in">
+            <h1>SECURESHIELDS</h1>
+            <p>
+                An advanced deception-based security monitoring platform. This system is currently in 
+                <strong>Active Monitoring Mode</strong>. All activities are being traced and analyzed 
+                for potential security threats.
+            </p>
+            
+            <div class="alert">
+                <h2>System Status: ACTIVE</h2>
+                <p class="text-muted">
+                    The deception-based defense mechanism is active. Any attempt to access unauthorized 
+                    areas will be automatically logged and the source IP will be flagged.
+                </p>
+            </div>
+            
+            <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Security Logs</a>
+                <a href="#" class="btn">Documentation</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-muted">
+        &copy; 2024 SecureShield Deception Systems. For Authorized Personnel Only.
+    </footer>
+</body>
+
+</html>

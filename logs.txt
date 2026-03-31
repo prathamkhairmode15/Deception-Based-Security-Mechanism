@@ -1,0 +1,19 @@
+[2026-03-31 19:48:13] IP: 127.0.0.1 | Activity: SUSPICIOUS: Visited fake admin login page
+[2026-03-31 19:48:13] IP: 127.0.0.1 | Activity: SUSPICIOUS: Visited fake admin login page
+[2026-03-31 19:50:55] IP: 127.0.0.1 | Activity: SUSPICIOUS: Failed login attempt (Username: attacker, Password: password123)
+[2026-03-31 19:50:56] IP: 127.0.0.1 | Activity: SUSPICIOUS: Failed login attempt (Username: attacker, Password: password123)
+[2026-03-31 19:50:57] IP: 127.0.0.1 | Activity: SUSPICIOUS: Failed login attempt (Username: attacker, Password: password123)
+[2026-03-31 19:50:57] IP: 127.0.0.1 | Activity: SUSPICIOUS: Failed login attempt (Username: attacker, Password: password123)
+[2026-03-31 19:50:58] IP: 127.0.0.1 | Activity: SUSPICIOUS: Failed login attempt (Username: attacker, Password: password123)
+[2026-03-31 19:50:58] IP: 127.0.0.1 | Activity: ALERT: IP Blocked for 60s after 5 attempts.
+[2026-03-31 19:52:47] IP: 127.0.0.1 | Activity: SUSPICIOUS: Failed login attempt (Username: attacker, Password: password123)
+[2026-03-31 20:14:55] IP: 127.0.0.1 | Activity: SUSPICIOUS: Visited fake admin login page
+[2026-03-31 20:15:20] IP: 127.0.0.1 | Activity: SUSPICIOUS: Failed login attempt (Username: prathamkhairmode, Password: 12345)
+[2026-03-31 20:15:20] IP: 127.0.0.1 | Activity: SUSPICIOUS: Visited fake admin login page
+[2026-03-31 20:23:36] IP: 127.0.0.1 | Activity: SUSPICIOUS: Visited fake admin login page
+[2026-03-31 20:23:45] IP: 127.0.0.1 | Activity: SUSPICIOUS: Failed login attempt (Username: Nitesh, Password: nitesh1234)
+[2026-03-31 20:23:45] IP: 127.0.0.1 | Activity: SUSPICIOUS: Visited fake admin login page
+[2026-03-31 20:57:51] IP: 127.0.0.1 | Activity: SUSPICIOUS: Visited fake admin login page
+[2026-03-31 21:01:59] IP: 127.0.0.1 | Activity: SUSPICIOUS: Visited fake admin login page
+[2026-03-31 21:05:54] IP: 127.0.0.1 | Activity: SUSPICIOUS: Failed login attempt (Username: prathamkhairmode07, Password: hcuhdcb123)
+[2026-03-31 21:05:54] IP: 127.0.0.1 | Activity: SUSPICIOUS: Visited fake admin login page
